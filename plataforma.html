@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLearn - Plataforma de Estudos para TI</title>
+    <link rel="stylesheet" href="plataforma-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">💻</span>
+                <span class="logo-text">TechLearn</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#cursos" class="nav-link">Cursos</a></li>
+                <li><a href="#planos" class="nav-link">Planos</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="showLogin()">Entrar</button>
+                <button class="btn-signup" onclick="showSignup()">Cadastrar</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Transforme sua Carreira em TI</h1>
+            <p class="hero-subtitle">Aprenda programação, DevOps, segurança e muito mais com os melhores cursos do mercado</p>
+            <button class="btn-cta" onclick="scrollToPlanos()">Começar Agora</button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">40+</span>
+                <span class="stat-label">Cursos Disponíveis</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">1k+</span>
+                <span class="stat-label">Alunos Ativos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">80%</span>
+                <span class="stat-label">Taxa de Satisfação</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="cursos" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Cursos Populares</h2>
+            <p class="section-subtitle">Explore nossa biblioteca com centenas de cursos em diversas áreas</p>
+            
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="planos" class="plans-section">
+        <div class="container">
+            <h2 class="section-title">Escolha seu Plano</h2>
+            <p class="section-subtitle">Acesso ilimitado a cursos de acordo com seu nível</p>
+            
+            <div class="plans-grid">
+                <div class="plan-card" data-plan="basico">
+                    <div class="plan-badge">Iniciante</div>
+                    <h3 class="plan-name">Básico</h3>
+                    <div class="plan-price">
+                        <span class="price-currency">R$</span>
+                        <span class="price-value">49</span>
+                        <span class="price-period">/mês</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Acesso a 100+ cursos básicos</li>
+                        <li>✓ Certificados de conclusão</li>
+                        <li>✓ Suporte por email</li>
+                        <li>✓ Materiais complementares</li>
+                        <li>✗ Projetos práticos avançados</li>
+                        <li>✗ Mentoria individual</li>
+                    </ul>
+                    <button class="btn-plan" onclick="selectPlan('basico')">Assinar Agora</button>
+                </div>
+
+                <div class="plan-card featured" data-plan="intermediario">
+                    <div class="plan-badge popular">Mais Popular</div>
+                    <h3 class="plan-name">Intermediário</h3>
+                    <div class="plan-price">
+                        <span class="price-currency">R$</span>
+                        <span class="price-value">99</span>
+                        <span class="price-period">/mês</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Acesso a 300+ cursos</li>
+                        <li>✓ Certificados profissionais</li>
+                        <li>✓ Suporte prioritário</li>
+                        <li>✓ Projetos práticos</li>
+                        <li>✓ Comunidade exclusiva</li>
+                        <li>✗ Mentoria individual</li>
+                    </ul>
+                    <button class="btn-plan" onclick="selectPlan('intermediario')">Assinar Agora</button>
+                </div>
+
+                <div class="plan-card" data-plan="premium">
+                    <div class="plan-badge">Profissional</div>
+                    <h3 class="plan-name">Premium</h3>
+                    <div class="plan-price">
+                        <span class="price-currency">R$</span>
+                        <span class="price-value">199</span>
+                        <span class="price-period">/mês</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Acesso ilimitado a todos os cursos</li>
+                        <li>✓ Certificados reconhecidos</li>
+                        <li>✓ Suporte 24/7</li>
+                        <li>✓ Projetos reais de empresas</li>
+                        <li>✓ Mentoria individual mensal</li>
+                        <li>✓ Preparação para entrevistas</li>
+                    </ul>
+                    <button class="btn-plan" onclick="selectPlan('premium')">Assinar Agora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Por que escolher a TechLearn?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Conteúdo Atualizado</h3>
+                    <p>Cursos sempre atualizados com as últimas tecnologias e tendências do mercado</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Instrutores Experientes</h3>
+                    <p>Aprenda com profissionais que trabalham nas maiores empresas de tecnologia</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Aprendizado Prático</h3>
+                    <p>Projetos reais e exercícios práticos para consolidar seu conhecimento</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Certificação</h3>
+                    <p>Certificados reconhecidos pelo mercado para impulsionar sua carreira</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Entrar na Plataforma</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">Entrar</button>
+                <p class="form-footer">Não tem conta? <a href="#" onclick="showSignup()">Cadastre-se</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Criar Conta</h2>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="signupName" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">Cadastrar</button>
+                <p class="form-footer">Já tem conta? <a href="#" onclick="showLogin()">Entrar</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <div class="dashboard-sidebar">
+            <div class="dashboard-logo">
+                <span class="logo-icon">💻</span>
+                <span class="logo-text">TechLearn</span>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="#" class="dash-link active" onclick="showDashSection('overview')">
+                    <span>📊</span> Visão Geral
+                </a>
+                <a href="#" class="dash-link" onclick="showDashSection('meus-cursos')">
+                    <span>📚</span> Meus Cursos
+                </a>
+                <a href="#" class="dash-link" onclick="showDashSection('explorar')">
+                    <span>🔍</span> Explorar
+                </a>
+                <a href="#" class="dash-link" onclick="showDashSection('certificados')">
+                    <span>🏆</span> Certificados
+                </a>
+                <a href="#" class="dash-link" onclick="showDashSection('perfil')">
+                    <span>👤</span> Perfil
+                </a>
+            </nav>
+            <button class="btn-logout" onclick="logout()">Sair</button>
+        </div>
+        
+        <div class="dashboard-main">
+            <div class="dashboard-header">
+                <h1 id="dashboardTitle">Visão Geral</h1>
+                <div class="user-info">
+                    <span id="userName">Usuário</span>
+                    <span class="user-plan" id="userPlan">Plano Básico</span>
+                </div>
+            </div>
+            
+            <div id="dashboardContent" class="dashboard-content">
+                <!-- Content will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechLearn</h3>
+                    <p>A melhor plataforma de estudos para profissionais de TI</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#planos">Planos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechLearn. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="plataforma-script.js"></script>
+</body>
+</html>
